@@ -7,7 +7,7 @@ info:
   description: Mit dieser API können die Vorgänge aus der Europace Plattform ausgelesen
     werden.
   title: Vorgänge API
-  version: 3.0.7
+  version: 3.0.8
 servers:
 - url: https://baufinanzierung.api.europace.de
 security:
@@ -1540,6 +1540,10 @@ components:
     AnnuitaetenDarlehensWunsch:
       type: object
       properties:
+        altersvorsorgeFoerderung:
+          type: boolean
+        altersvorsorgeGefoerdertePerson:
+          type: string
         auszahlungsDatum:
           type: string
           format: date
@@ -1557,8 +1561,10 @@ components:
           type: number
         riesterFoerderung:
           type: boolean
+          deprecated: true
         riesterGefoerdertePerson:
           type: string
+          deprecated: true
         sondertilgungOptionalJaehrlich:
           type: number
         tilgungsWunsch:
@@ -1718,8 +1724,12 @@ components:
           $ref: "#/components/schemas/Beschaeftigung"
         bruttoJahresEinkommenErwartet:
           type: number
+          deprecated: true
+          description: "nur relevant für Riester, wird zum 01.01.27 abgeschafft"
         bruttoVorjahresEinkommen:
           type: number
+          deprecated: true
+          description: "nur relevant für Riester, wird zum 01.01.27 abgeschafft"
         dritteStaatsangehoerigkeit:
           $ref: "#/components/schemas/Staat"
         email:
@@ -1763,6 +1773,8 @@ components:
           $ref: "#/components/schemas/SchufaErgebnis"
         sozialversicherungsnummer:
           type: string
+          deprecated: true
+          description: "nur relevant für Riester, wird zum 01.01.27 abgeschafft"
         staatsangehoerigkeit:
           $ref: "#/components/schemas/Staat"
         steuerId:
@@ -1962,6 +1974,8 @@ components:
     BausparTarif:
       type: object
       properties:
+        altersvorsorgeFoerderung:
+          type: boolean
         id:
           type: string
         kurzName:
@@ -1972,6 +1986,7 @@ components:
           type: string
         riesterFoerderung:
           type: boolean
+          deprecated: true
         status:
           type: string
           enum:
@@ -1989,6 +2004,8 @@ components:
           enum:
           - SOFORTZAHLUNG
           - VERRECHNUNG
+        altersvorsorgeFoerderung:
+          type: boolean
         bausparSummeAbsolut:
           type: number
         bausparSummeRelativ:
@@ -2009,6 +2026,7 @@ components:
           type: string
         riesterFoerderung:
           type: boolean
+          deprecated: true
         sonderZahlungEinmalig:
           type: number
           deprecated: true
@@ -2549,6 +2567,8 @@ components:
     Darlehen:
       type: object
       properties:
+        altersvorsorgeGefoerdert:
+          type: boolean
         auszahlungsBetrag:
           type: number
         auszahlungsDatum:
@@ -2696,6 +2716,7 @@ components:
           - IBSH_IMMOKONSTANT
         riesterGefoerdert:
           type: boolean
+          deprecated: true
         sollZins:
           type: number
           description: Der Sollzinssatz in Prozent

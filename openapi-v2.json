@@ -8,7 +8,7 @@
     },
     "description" : "Mit dieser API können die Vorgänge aus der Europace Plattform ausgelesen werden.",
     "title" : "Vorgänge API",
-    "version" : "3.0.7"
+    "version" : "3.0.8"
   },
   "servers" : [ {
     "url" : "https://baufinanzierung.api.europace.de"
@@ -2309,6 +2309,12 @@
       "AnnuitaetenDarlehensWunsch" : {
         "type" : "object",
         "properties" : {
+          "altersvorsorgeFoerderung" : {
+            "type" : "boolean"
+          },
+          "altersvorsorgeGefoerdertePerson" : {
+            "type" : "string"
+          },
           "auszahlungsDatum" : {
             "type" : "string",
             "format" : "date",
@@ -2330,10 +2336,12 @@
             "type" : "number"
           },
           "riesterFoerderung" : {
-            "type" : "boolean"
+            "type" : "boolean",
+            "deprecated" : true
           },
           "riesterGefoerdertePerson" : {
-            "type" : "string"
+            "type" : "string",
+            "deprecated" : true
           },
           "sondertilgungOptionalJaehrlich" : {
             "type" : "number"
@@ -2493,10 +2501,14 @@
             "$ref" : "#/components/schemas/Beschaeftigung"
           },
           "bruttoJahresEinkommenErwartet" : {
-            "type" : "number"
+            "type" : "number",
+            "deprecated" : true,
+            "description" : "nur relevant für Riester, wird zum 01.01.27 abgeschafft"
           },
           "bruttoVorjahresEinkommen" : {
-            "type" : "number"
+            "type" : "number",
+            "deprecated" : true,
+            "description" : "nur relevant für Riester, wird zum 01.01.27 abgeschafft"
           },
           "dritteStaatsangehoerigkeit" : {
             "$ref" : "#/components/schemas/Staat"
@@ -2548,7 +2560,9 @@
             "$ref" : "#/components/schemas/SchufaErgebnis"
           },
           "sozialversicherungsnummer" : {
-            "type" : "string"
+            "type" : "string",
+            "deprecated" : true,
+            "description" : "nur relevant für Riester, wird zum 01.01.27 abgeschafft"
           },
           "staatsangehoerigkeit" : {
             "$ref" : "#/components/schemas/Staat"
@@ -2806,6 +2820,9 @@
       "BausparTarif" : {
         "type" : "object",
         "properties" : {
+          "altersvorsorgeFoerderung" : {
+            "type" : "boolean"
+          },
           "id" : {
             "type" : "string"
           },
@@ -2819,7 +2836,8 @@
             "type" : "string"
           },
           "riesterFoerderung" : {
-            "type" : "boolean"
+            "type" : "boolean",
+            "deprecated" : true
           },
           "status" : {
             "type" : "string",
@@ -2834,6 +2852,9 @@
           "abschlussGebuehrenVerrechnung" : {
             "type" : "string",
             "enum" : [ "SOFORTZAHLUNG", "VERRECHNUNG" ]
+          },
+          "altersvorsorgeFoerderung" : {
+            "type" : "boolean"
           },
           "bausparSummeAbsolut" : {
             "type" : "number"
@@ -2860,7 +2881,8 @@
             "type" : "string"
           },
           "riesterFoerderung" : {
-            "type" : "boolean"
+            "type" : "boolean",
+            "deprecated" : true
           },
           "sonderZahlungEinmalig" : {
             "type" : "number",
@@ -3421,6 +3443,9 @@
       "Darlehen" : {
         "type" : "object",
         "properties" : {
+          "altersvorsorgeGefoerdert" : {
+            "type" : "boolean"
+          },
           "auszahlungsBetrag" : {
             "type" : "number"
           },
@@ -3529,7 +3554,8 @@
             "enum" : [ "L_BANK_KOMBI_DARLEHEN_WOHNEN", "L_BANK_WOHNEN_MIT_KIND", "L_BANK_WOHNEN_MIT_ZUKUNFT", "NRW_BANK_WOHNEIGENTUM", "NRW_BANK_GEBAEUDESANIERUNG", "NRW_BANK_NACHHALTIG_WOHNEN", "IBSH_IMMOEIGENTUM", "IBSH_IMMOFIX", "IBSH_IMMOFLEX", "IBSH_IMMOKONSTANT" ]
           },
           "riesterGefoerdert" : {
-            "type" : "boolean"
+            "type" : "boolean",
+            "deprecated" : true
           },
           "sollZins" : {
             "type" : "number",
