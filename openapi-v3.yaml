@@ -4453,6 +4453,11 @@ components:
             \ muss. Nach diesem Datum wird der Vorgang automatisch gelöscht."
         bankverbindung:
           $ref: "#/components/schemas/Bankverbindung"
+        bearbeiterWechselGesperrt:
+          type: boolean
+          description: Ob der Vorgang gegen Bearbeiterwechsel gesperrt ist. Ohne gesetzte
+            Sperre ist der Wert false.
+          readOnly: true
         datenKontext:
           type: string
           enum:
