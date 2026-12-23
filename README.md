@@ -234,6 +234,24 @@ example-response:
 201 Created
 ```
 
+#### Lock against editor change (optional)
+Add `bearbeiterWechselGesperrt` to the same request to lock the case against further editor changes (`true`) or to lift an existing lock (`false`). If the field is missing, the lock status stays unchanged. Only the editor himself can set the lock, i.e. the partner who sets himself as editor. Editor change and lock are checked and written together: if one of them fails, nothing is changed and you get `403 Forbidden`.
+
+example-request:
+```json
+PUT /v3/vorgaenge/CH6407/vorgangsBearbeiter HTTP/1.1
+Host: baufinanzierung.api.europace.de
+Authorization: Bearer {{access-token}}
+Content-Type: application/json
+
+{
+    "partnerId": "MNC81",
+    "bearbeiterWechselGesperrt": true
+}
+```
+
+The current lock status is returned as the read-only field `bearbeiterWechselGesperrt` of the case (`GET /v3/vorgaenge/{vorgangsNummer}`). It is `false` if the lock was never set. The PATCH endpoint (`/vorgangsBearbeiter/partnerId`) does not accept this flag; use the PUT endpoint above to set or lift the lock.
+
 ## Rate-limiting
 The API is rate limited to 2000 requests per minute per Client ID. If you exceed this limit you will get a http 429. 
 

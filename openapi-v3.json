@@ -1674,6 +1674,8 @@
       },
       "put" : {
         "operationId" : "putVorgangsBearbeiterId",
+        "summary" : "Den Vorgangsbearbeiter setzen, optional mit Sperre gegen Bearbeiterwechsel",
+        "description" : "Setzt den Vorgangsbearbeiter. Mit `bearbeiterWechselGesperrt` wird der Vorgang zusätzlich gegen Bearbeiterwechsel gesperrt (`true`) oder eine bestehende Sperre aufgehoben (`false`) – wie bei der Übernahme in BaufiSmart. Fehlt das Feld, bleibt der Sperrstatus unverändert. Sperren kann nur der Bearbeiter selbst, also wer sich selbst als Bearbeiter setzt; das prüft BaufiSmart. Bearbeiterwechsel und Sperre werden gemeinsam geprüft und geschrieben; schlägt etwas fehl, wird nichts geändert.",
         "parameters" : [ {
           "in" : "path",
           "name" : "vorgangsNummer",
@@ -1687,7 +1689,7 @@
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/PartnerDTO"
+                "$ref" : "#/components/schemas/VorgangsBearbeiterWechsel"
               }
             }
           },
@@ -1695,7 +1697,7 @@
         },
         "responses" : {
           "200" : {
-            "description" : "OK"
+            "description" : "OK – Bearbeiter gewechselt, Sperrstatus wie angefordert"
           },
           "400" : {
             "content" : {
@@ -1725,7 +1727,7 @@
                 }
               }
             },
-            "description" : "Forbidden"
+            "description" : "Forbidden – kein Recht auf den Bearbeiterwechsel, oder BaufiSmart hat die Sperre abgelehnt (z. B. Aufrufer ist Kundenbetreuer oder nicht der neue Bearbeiter). Es wurde nichts geändert."
           },
           "404" : {
             "content" : {
@@ -4715,6 +4717,25 @@
         "required" : [ "partnerId" ]
       },
       "PartnerId" : { },
+      "VorgangsBearbeiterWechsel" : {
+        "type" : "object",
+        "required" : [ "partnerId" ],
+        "properties" : {
+          "partnerId" : {
+            "type" : "string",
+            "pattern" : "^[A-Z]{3}[0-9]{2}",
+            "description" : "PartnerId des neuen Vorgangsbearbeiters"
+          },
+          "bearbeiterWechselGesperrt" : {
+            "type" : "boolean",
+            "description" : "Optional. `true` sperrt den Vorgang gegen Bearbeiterwechsel, `false` hebt eine Sperre auf. Fehlt das Feld, bleibt der Sperrstatus unverändert."
+          }
+        },
+        "example" : {
+          "partnerId" : "ABC12",
+          "bearbeiterWechselGesperrt" : true
+        }
+      },
       "PatchOperation" : {
         "type" : "object",
         "description" : "A JSONPatch document as defined by RFC 6902 (see http://jsonpatch.com/). Beispiel: { \"op\": \"replace\", \"path\": \"/antraege/ABC123/1/1/status\", \"value\": {\"antragsteller\": \"BEANTRAGT\", \"produktAnbieter\":\"UNTERSCHRIEBEN\"}}",
@@ -4729,7 +4750,7 @@
           },
           "path" : {
             "type" : "string",
-            "description" : "JSON-Path in Antrag. Valid Paths: /status, /antraege/{vorgangsnummer}/{antragnummer}/{teilantragnummer}/status, /externeVorgangsNummer,/kundenBetreuer/partnerId, /vorgangsBearbeiter/partnerId"
+            "description" : "JSON-Path in Antrag. Valid Paths: /status, /antraege/{vorgangsnummer}/{antragnummer}/{teilantragnummer}/status, /externeVorgangsNummer,/kundenBetreuer/partnerId, /vorgangsBearbeiter/partnerId. Über diesen Pfad gibt es kein Sperr-Flag; Sperre setzen oder aufheben nur über PUT /v3/vorgaenge/{vorgangsNummer}/vorgangsBearbeiter (Schema VorgangsBearbeiterWechsel)"
           },
           "value" : {
             "description" : "Value to be set or replaced. Allows: string, number or JSON object",
@@ -5534,6 +5555,11 @@
           },
           "vorhaben" : {
             "$ref" : "#/components/schemas/Vorhaben"
+          },
+          "bearbeiterWechselGesperrt" : {
+            "type" : "boolean",
+            "readOnly" : true,
+            "description" : "Ob der Vorgang gegen Bearbeiterwechsel gesperrt ist; `false`, wenn nie gesetzt. Bei Sperre können Bearbeiter und Kundenbetreuer nur auf Personen gewechselt werden, die Übernahmerecht auf den aktuellen Bearbeiter haben."
           }
         }
       },
