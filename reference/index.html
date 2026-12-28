@@ -2179,7 +2179,7 @@
                       <li><a href="#_resource_getVorgang">einen Vorgang abrufen</a></li>
                       <li><a href="#_resource_getVorgangsAntraege">Anträge zum Vorgang</a></li>
                       <li><a href="#_resource_getVorgangsBearbeiter">Den Vorgangsbearbeiter des Vorgangs abrufen</a></li>
-                      <li><a href="#_resource_putVorgangsBearbeiterId"></a></li>
+                      <li><a href="#_resource_putVorgangsBearbeiterId">Den Vorgangsbearbeiter setzen, optional mit Sperre gegen Bearbeiterwechsel</a></li>
                       <li><a href="#_resource_setAntragsStatus">Zum Setzen des Antragsstatus</a></li>
                       <li><a href="#_resource_setEntscheidungsreife">Zum Senden eines Signals an den Produktanbieter, dass er mit der Kreditentscheidung beginnen kann</a></li>
                       <li><a href="#_resource_updateKundenBetreuer">Den Kundenbetreuer ändern</a></li>
@@ -2300,6 +2300,7 @@
                       <li><a href="#_Vorgaenge">Vorgaenge - </a></li>
                       <li><a href="#_VorgaengeResourceListItem">VorgaengeResourceListItem - </a></li>
                       <li><a href="#_Vorgang">Vorgang - </a></li>
+                      <li><a href="#_VorgangsBearbeiterWechsel">VorgangsBearbeiterWechsel - </a></li>
                       <li><a href="#_Vorhaben">Vorhaben - </a></li>
                       <li><a href="#_Wertpapiere">Wertpapiere - </a></li>
                       <li><a href="#_ZinsBindung">ZinsBindung - </a></li>
@@ -6849,7 +6850,7 @@
                   </div>
                 </div>
                 <div class="sect3">
-                  <h4 id="_resource_putVorgangsBearbeiterId"> (<span class="nickname">putVorgangsBearbeiterId</span>)</h4>
+                  <h4 id="_resource_putVorgangsBearbeiterId">Den Vorgangsbearbeiter setzen, optional mit Sperre gegen Bearbeiterwechsel (<span class="nickname">putVorgangsBearbeiterId</span>)</h4>
                   <div class="literalblock">
                     <div class="content">
                       <pre>put /v3/vorgaenge/{vorgangsNummer}/vorgangsBearbeiter</pre>
@@ -6858,7 +6859,7 @@
                   <div class="sect4">
                     <h5 id="_beschreibung">Beschreibung</h5>
                     <div class="paragraph">
-                      <p></p>
+                      <p>Setzt den Vorgangsbearbeiter. Mit <code>bearbeiterWechselGesperrt</code> wird der Vorgang zusätzlich gegen Bearbeiterwechsel gesperrt (<code>true</code>) oder eine bestehende Sperre aufgehoben (<code>false</code>), wie bei der Übernahme in BaufiSmart. Fehlt das Feld, bleibt der Sperrstatus unverändert. Sperren kann nur, wer sich selbst als Bearbeiter setzt; das prüft BaufiSmart. Bearbeiterwechsel und Sperre werden gemeinsam geprüft und geschrieben; schlägt etwas fehl, wird nichts geändert. 403: Kein Recht auf den Bearbeiterwechsel, oder BaufiSmart hat die Sperre abgelehnt (z. B. Aufrufer ist Kundenbetreuer oder nicht der neue Bearbeiter). Es wurde nichts geändert.</p>
                     </div>
                   </div>
                   <div class="sect4">
@@ -6934,7 +6935,7 @@
                           <td class="tableblock halign-left valign-middle">
                             <div class="content">
                               <div class="paragraph">
-                                <p><strong>PartnerDTO</strong><br>
+                                <p><strong>VorgangsBearbeiterWechsel</strong><br>
                                   <em>required</em></p>
                               </div>
                             </div>
@@ -6945,7 +6946,7 @@
                           <td class="tableblock halign-left valign-middle">
                             <div class="content">
                               <div class="paragraph">
-                                <p><a href="#_PartnerDTO">PartnerDTO</a></p>
+                                <p><a href="#_VorgangsBearbeiterWechsel">VorgangsBearbeiterWechsel</a></p>
                               </div>
                             </div>
                           </td>
@@ -6983,7 +6984,7 @@
                           <td class="tableblock halign-left valign-middle">
                             <div class="content">
                               <div class="paragraph">
-                                <p>OK</p>
+                                <p>OK – Bearbeiter gewechselt, Sperrstatus wie angefordert</p>
                               </div>
                             </div>
                           </td>
@@ -8506,7 +8507,7 @@
                   <div class="sect4">
                     <h5 id="_beschreibung">Beschreibung</h5>
                     <div class="paragraph">
-                      <p></p>
+                      <p>Für den Pfad /vorgangsBearbeiter/partnerId gibt es kein Sperrflag. Sperren und Sperrfreigabe beim Bearbeiterwechsel nur über PUT /{vorgangsNummer}/vorgangsBearbeiter mit bearbeiterWechselGesperrt.</p>
                     </div>
                   </div>
                   <div class="sect4">
@@ -34867,6 +34868,35 @@
                   <td class="tableblock halign-left valign-middle">
                     <div class="content">
                       <div class="paragraph">
+                        <p><strong>bearbeiterWechselGesperrt</strong>
+                          <br><em>optional</em>
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="tableblock halign-left valign-middle">
+                    <div class="content">
+                      <div class="paragraph">
+                        <p>Ob der Vorgang gegen Bearbeiterwechsel gesperrt ist. Ohne gesetzte Sperre ist der Wert false.</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="tableblock halign-left valign-middle">
+                    <div class="content">
+                      <div class="paragraph">
+                      <p>
+    
+      
+      
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="tableblock halign-left valign-middle">
+                    <div class="content">
+                      <div class="paragraph">
                         <p><strong>datenKontext</strong>
                           <br><em>optional</em>
                         </p>
@@ -35370,6 +35400,86 @@
                     <div class="content">
                       <div class="paragraph">
                         <p></p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="tableblock halign-left valign-middle">
+                    <div class="content">
+                      <div class="paragraph">
+                      <p>
+    
+      
+      
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+              <div class="sect2">
+            <h3 id="_VorgangsBearbeiterWechsel">VorgangsBearbeiterWechsel</h3>
+            <div class="paragraph">
+              <p>Neuer Vorgangsbearbeiter, optional mit Sperre gegen Bearbeiterwechsel</p>
+            </div>
+            <table class="tableblock frame-all grid-all stretch">
+              <colgroup>
+                <col style="width: 16.6666%;">
+                <col style="width: 61.1111%;">
+                <col style="width: 22.2223%;">
+              </colgroup>
+              <thead>
+              <tr>
+                <th class="tableblock halign-left valign-middle">Name</th>
+                <th class="tableblock halign-left valign-middle">Beschreibung</th>
+                <th class="tableblock halign-left valign-middle">Typ</th>
+              </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tableblock halign-left valign-middle">
+                    <div class="content">
+                      <div class="paragraph">
+                        <p><strong>bearbeiterWechselGesperrt</strong>
+                          <br><em>optional</em>
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="tableblock halign-left valign-middle">
+                    <div class="content">
+                      <div class="paragraph">
+                        <p>Optional. <code>true</code> sperrt den Vorgang gegen Bearbeiterwechsel, <code>false</code> hebt eine Sperre auf. Fehlt das Feld, bleibt der Sperrstatus unverändert.</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="tableblock halign-left valign-middle">
+                    <div class="content">
+                      <div class="paragraph">
+                      <p>
+    
+      
+      
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="tableblock halign-left valign-middle">
+                    <div class="content">
+                      <div class="paragraph">
+                        <p><strong>partnerId</strong>
+                          
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="tableblock halign-left valign-middle">
+                    <div class="content">
+                      <div class="paragraph">
+                        <p>PartnerId des neuen Vorgangsbearbeiters</p>
                       </div>
                     </div>
                   </td>
